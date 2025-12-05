@@ -1,0 +1,164 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: IT Support Services API
+  description: API for managing IT support tickets and services
+  license:
+    name: MIT
+servers:
+  - url: https://api.itsupport.com/v1
+paths:
+  /tickets:
+    get:
+      summary: List all support tickets
+      description: Retrieves a paginated list of all support tickets in the system. This endpoint supports filtering by status, priority, and creation date. Returns ticket details including status, priority, and assigned technician information for efficient support management.
+      operationId: listTickets
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: A paged array of support tickets
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tickets'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a support ticket
+      description: Creates a new support ticket with the provided details. This endpoint allows users to submit technical issues for resolution. The system automatically assigns priority and routes to appropriate support teams based on the issue category and urgency level.
+      operationId: createTickets
+      responses:
+        201:
+          description: Ticket created successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /tickets/{ticketId}:
+    get:
+      summary: Get details of a specific ticket
+      description: Retrieves detailed information for a specific support ticket by ID. This endpoint provides comprehensive ticket data including status history, assigned technician details, and resolution notes for complete support tracking and audit trails.
+      operationId: showTicketById
+      parameters:
+        - name: ticketId
+          in: path
+          required: true
+          description: The unique identifier of the support ticket to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: Detailed ticket information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tickets'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /services:
+    get:
+      summary: List available support services
+      description: Returns a comprehensive list of IT support services offered. This endpoint helps clients understand available service packages, pricing, and coverage areas to make informed decisions about support needs and service levels.
+      operationId: listServices
+      responses:
+        200:
+          description: List of available support services
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Services'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Request a new support service
+      description: Submits a request for a new IT support service or service upgrade. This endpoint processes service requests and initiates the onboarding process, including initial assessment and service configuration to meet client requirements.
+      operationId: requestService
+      responses:
+        201:
+          description: Service request submitted successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Ticket:
+      required:
+        - id
+        - title
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+        priority:
+          type: string
+        category:
+          type: string
+    Tickets:
+      type: array
+      items:
+        $ref: '#/components/schemas/Ticket'
+    Service:
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        coverage:
+          type: string
+    Services:
+      type: array
+      items:
+        $ref: '#/components/schemas/Service'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

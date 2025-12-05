@@ -1,0 +1,117 @@
+---
+title: Troubleshooting
+description: Step-by-step guides for common IT issues and resolutions
+---
+
+## Common Issues
+
+Most technical problems fall into a few categories. Our troubleshooting guides help you identify and resolve issues quickly.
+
+<Columns cols={2}>
+  <Card title="Network Problems" icon="wifi" href="#network">
+    Connectivity issues, slow internet, and VPN problems.
+  </Card>
+  <Card title="System Performance" icon="cpu" href="#performance">
+    Slow computers, freezing applications, and resource issues.
+  </Card>
+</Columns>
+
+## Network Troubleshooting
+
+<Tabs>
+  <Tab title="Internet Issues" icon="globe">
+    <Steps>
+      <Step title="Check Connections" icon="plug">
+        Verify all cables are securely connected and network adapters are enabled.
+      </Step>
+      <Step title="Restart Router" icon="refresh-cw">
+        Power cycle your router and modem by unplugging for 30 seconds.
+      </Step>
+      <Step title="Test Connection" icon="wifi">
+        Use diagnostic tools to check connectivity and ping known addresses.
+      </Step>
+      <Step title="Contact Provider" icon="phone">
+        If issues persist, contact your internet service provider.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="VPN Problems" icon="lock">
+    <ExpandableGroup>
+      <Expandable title="Connection Failures" default-open="true">
+        Common VPN issues include incorrect credentials, firewall blocking, or server unavailability.
+      </Expandable>
+      <Expandable title="Slow Performance" default-open="false">
+        VPN connections can be slower due to encryption overhead or network congestion.
+      </Expandable>
+    </ExpandableGroup>
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+  Before troubleshooting, always restart your device as this resolves over 50% of reported issues.
+</Callout>
+
+## Performance Issues
+
+System slowdowns can have multiple causes. Follow these diagnostic steps to identify the root problem.
+
+<Steps>
+  <Step title="Check Resources" icon="bar-chart">
+    Monitor CPU, memory, and disk usage using built-in system tools.
+  </Step>
+  <Step title="Close Applications" icon="x">
+    Terminate unnecessary programs and background processes.
+  </Step>
+  <Step title="Run Updates" icon="download">
+    Ensure operating system and applications are up to date.
+  </Step>
+  <Step title="Scan for Malware" icon="shield">
+    Perform a full system scan with reputable antivirus software.
+  </Step>
+</Steps>
+
+## Diagnostic Tools
+
+| Tool | Purpose | Platform |
+|------|---------|----------|
+| ping | Test network connectivity | All |
+| traceroute | Trace network path | Windows/Linux |
+| Task Manager | Monitor system resources | Windows |
+| Activity Monitor | System performance | macOS |
+| System Monitor | Resource usage | Linux |
+
+<CodeGroup tabs="Windows Command,macOS Terminal,Linux Terminal">
+  ```batch
+REM Windows: Check network connectivity
+ping google.com
+
+REM Check system performance
+tasklist /fi "memusage gt 100000"
+  ```
+  ```bash
+# macOS: Network diagnostic
+ping -c 4 google.com
+
+# System activity
+top -l 1
+  ```
+  ```bash
+# Linux: Network test
+ping -c 4 google.com
+
+# Process monitor
+ps aux --sort=-%cpu | head -10
+  ```
+</CodeGroup>
+
+## Advanced Troubleshooting
+
+For complex issues, our support team uses specialized diagnostic procedures.
+
+<Expandable title="Hardware Diagnostics" default-open="false">
+  We perform comprehensive hardware testing including memory checks, disk diagnostics, and component stress testing to identify failing parts.
+</Expandable>
+
+<Expandable title="Software Conflicts" default-open="false">
+  Application conflicts can cause system instability. We analyze software interactions and recommend compatible configurations.
+</Expandable>

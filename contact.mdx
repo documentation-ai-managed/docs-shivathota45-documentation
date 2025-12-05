@@ -1,0 +1,116 @@
+---
+title: Contact Support
+description: How to get in touch with our IT support team
+---
+
+## Contact Methods
+
+We offer multiple ways to reach our support team. Choose the method that works best for your situation and urgency level.
+
+<Columns cols={2}>
+  <Card title="Support Portal" icon="monitor" href="#portal">
+    Create and manage tickets through our web portal for detailed support.
+  </Card>
+  <Card title="Phone Support" icon="phone" href="#phone">
+    Speak directly with technicians for immediate assistance.
+  </Card>
+</Columns>
+
+## Support Portal
+
+<Tabs>
+  <Tab title="Creating Tickets" icon="file-text">
+    <Steps>
+      <Step title="Log In" icon="user">
+        Access the support portal using your account credentials.
+      </Step>
+      <Step title="Select Category" icon="tag">
+        Choose the appropriate category for your issue.
+      </Step>
+      <Step title="Provide Details" icon="edit">
+        Include specific symptoms, error messages, and steps to reproduce.
+      </Step>
+      <Step title="Submit" icon="send">
+        Submit your ticket and receive a confirmation number.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Tracking Updates" icon="clock">
+    <ExpandableGroup>
+      <Expandable title="Status Updates" default-open="true">
+        Receive automatic notifications when your ticket status changes or when technicians add updates.
+      </Expandable>
+      <Expandable title="Response Times" default-open="false">
+        Expected response times vary by priority: critical (30 min), high (2 hours), medium (4 hours), low (24 hours).
+      </Expandable>
+    </ExpandableGroup>
+  </Tab>
+</Tabs>
+
+<Callout kind="success">
+  All support interactions are logged and tracked for quality assurance and continuous improvement.
+</Callout>
+
+## Phone Support
+
+For urgent issues or when you need immediate verbal assistance, call our support hotline.
+
+| Support Level | Phone Number | Hours |
+|---------------|--------------|-------|
+| General Support | +1-800-SUPPORT | 24/7 |
+| Premium Support | +1-888-PREMIUM | 24/7 |
+| Emergency | +1-999-EMERGENCY | 24/7 |
+
+<Expandable title="Phone Etiquette" default-open="false">
+  When calling, have your ticket number ready and be prepared to describe your issue clearly. Our technicians will guide you through diagnostic steps.
+</Expandable>
+
+## Additional Resources
+
+<CodeGroup tabs="Email Template,Chat Script">
+  ```text
+Subject: IT Support Request - [Urgency Level]
+
+Dear IT Support Team,
+
+Issue Description: [Detailed description of the problem]
+
+Steps Taken: [What you've already tried]
+
+Urgency: [Critical/High/Medium/Low]
+
+Contact Information:
+Name: [Your Name]
+Phone: [Phone Number]
+Department: [If applicable]
+
+Best regards,
+[Your Name]
+  ```
+  ```javascript
+// Example chat interaction
+function initiateSupportChat() {
+  const chatWindow = openChatWindow();
+  
+  chatWindow.sendMessage('Hello, I need help with [brief issue description]');
+  
+  // Technician responds and guides through troubleshooting
+  chatWindow.onMessage((message) => {
+    if (message.includes('ticket')) {
+      // Create formal ticket if needed
+      createSupportTicket(message);
+    }
+  });
+}
+  ```
+</CodeGroup>
+
+## Emergency Contacts
+
+<Expandable title="After Hours Support" default-open="false">
+  For critical system failures outside normal business hours, use our emergency hotline. These calls are routed directly to on-call technicians.
+</Expandable>
+
+<Expandable title="Data Loss Situations" default-open="false">
+  If you've experienced data loss, immediately stop using affected systems and contact emergency support. Do not attempt recovery without guidance.
+</Expandable>

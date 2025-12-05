@@ -1,0 +1,110 @@
+---
+title: Services
+description: Comprehensive overview of IT support services offered
+---
+
+## Service Overview
+
+Our IT support services cover a wide range of technical needs for individuals and organizations. We provide both reactive and proactive support to ensure optimal system performance and minimal downtime.
+
+<Columns cols={2}>
+  <Card title="Help Desk Support" icon="headphones" href="#helpdesk">
+    24/7 help desk services for immediate assistance with technical issues.
+  </Card>
+  <Card title="System Maintenance" icon="settings" href="#maintenance">
+    Regular maintenance and updates to keep your systems running smoothly.
+  </Card>
+</Columns>
+
+## Core Services
+
+<Tabs>
+  <Tab title="Reactive Support" icon="alert-circle">
+    <Steps>
+      <Step title="Issue Reporting" icon="file-text">
+        Submit detailed reports of technical problems through our portal or phone support.
+      </Step>
+      <Step title="Initial Assessment" icon="search">
+        Our technicians quickly evaluate the issue and determine priority level.
+      </Step>
+      <Step title="Resolution" icon="check-circle">
+        We work to resolve the problem using appropriate tools and expertise.
+      </Step>
+      <Step title="Follow-up" icon="refresh-cw">
+        We confirm the solution works and provide preventive recommendations.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Proactive Support" icon="shield">
+    <ExpandableGroup>
+      <Expandable title="System Monitoring" default-open="true">
+        Continuous monitoring of your IT infrastructure to detect potential issues before they become problems.
+      </Expandable>
+      <Expandable title="Regular Updates" default-open="false">
+        Scheduled software updates and security patches to maintain system health.
+      </Expandable>
+      <Expandable title="Performance Optimization" default-open="false">
+        Ongoing analysis and improvements to enhance system performance and efficiency.
+      </Expandable>
+    </ExpandableGroup>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Proactive support can prevent up to 80% of potential system failures by addressing issues before they impact operations.
+</Callout>
+
+## Service Categories
+
+| Category | Description | Typical Response Time |
+|----------|-------------|-----------------------|
+| Critical | System down, data loss | `<30 minutes` |
+| High | Major functionality impacted | `<2 hours` |
+| Medium | Partial functionality affected | `<4 hours` |
+| Low | Minor issues, inquiries | `<24 hours` |
+
+<CodeGroup tabs="Creating Ticket,Updating Status">
+  ```javascript
+// Create a new support ticket
+const newTicket = {
+  title: 'Network connectivity issue',
+  description: 'Unable to connect to company VPN',
+  priority: 'high',
+  category: 'network',
+  contactInfo: {
+    name: 'John Doe',
+    email: 'john@company.com',
+    phone: '+1234567890'
+  }
+};
+
+fetch('/api/tickets', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(newTicket)
+}).then(res => res.json());
+  ```
+  ```python
+import requests
+
+# Update ticket status
+update_data = {
+    'status': 'in_progress',
+    'notes': 'Working on VPN configuration'
+}
+
+requests.patch('/api/tickets/12345', json=update_data)
+  ```
+</CodeGroup>
+
+## Specialized Services
+
+For complex IT environments, we offer specialized services tailored to specific needs.
+
+<Expandable title="Enterprise Solutions" default-open="false">
+  Large-scale deployments require careful planning and execution. Our enterprise services include infrastructure assessment, migration planning, and post-deployment support.
+</Expandable>
+
+<Expandable title="Cloud Services" default-open="false">
+  We help organizations migrate to and manage cloud environments, including AWS, Azure, and Google Cloud Platform configurations and optimizations.
+</Expandable>
